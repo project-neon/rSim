@@ -1,26 +1,31 @@
-# rSim
+# rSim (Project Neon Fork)
 
-Robot soccer simulator based on [FiraSim](https://github.com/fira-simurosot/FIRASim) and [GrSim](https://github.com/RoboCup-SSL/grSim).
+Robot soccer simulator based on [FiraSim](https://github.com/fira-simurosot/FIRASim) and [GrSim](https://github.com/RoboCup-SSL/grSim), originally developed by [RobôCIn](https://github.com/robocin/rSim).
 
-Simulates games from LARC Very Small Size and RoboCup Small Size leagues.
+Simulates games from LARC Very Small Size (VSSS) and RoboCup Small Size (SSL) leagues.
 
-## Installing from PyPi
-```shell
-$pip install rc-robosim
-```
-Currently wheels are distributed to manylinux2010 for python 3.7-3.10.
-If your environment does not have available wheels it will download from source and attempt to build it, which will require having [ODE](https://bitbucket.org/odedevs/ode) version 0.16.2 library installed with libccd collisions
+> **Nota (Project Neon):** Este fork inclui correções de compatibilidade com compiladores modernos (`<cstdint>` para GCC 13+) e atualização do `pybind11` (`v2.12.0`). **Não instale via `pip install rc-robosim`**, pois a versão do PyPI está desatualizada.
 
-## Installing from source
-```shell
-$git clone [this repo]
-$cd rSim
-$pip install .
-```
-This will also require having ODE 0.16.2 with libccd installed
+## Installing from source (Ubuntu 22.04 / 24.04)
+
+Install system dependencies:
+~~~shell
+sudo apt update
+sudo apt install -y build-essential cmake libode-dev python3-dev python3-venv git
+~~~
+
+Clone the repository and build inside a virtual environment:
+~~~shell
+git clone https://github.com/project-neon/rSim.git
+cd rSim
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install .
+~~~
 
 ## Usage VSS simulator
-```python
+~~~python
 import robosim
 
 field_type = 0  # 0 for Division B, 1 for Division A
@@ -69,12 +74,11 @@ sim.step([[10.0, -10.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]])
 
 # Reset simulator, ball and robots are positioned with same argument format as init
 sim.reset(ball_pos, blue_robots_pos, yellow_robots_pos)
-
-```
-
+~~~
 
 ## Usage SSL simulator
-```python
+~~~python
+from typing import List
 import robosim
 
 field_type = 2  # 0 for Division A, 1 for Division B, 2 Hardware Challenges
@@ -127,4 +131,4 @@ sim.step(actions)
 
 # Reset simulator, ball and robots are positioned with same argument format as init
 sim.reset(ball_pos, blue_robots_pos, yellow_robots_pos)
-```
+~~~
