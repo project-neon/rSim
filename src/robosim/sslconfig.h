@@ -1,3 +1,4 @@
+#include <cstdint>
 #ifndef SSLCONFIG_H
 #define SSLCONFIG_H
 

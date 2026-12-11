@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <iostream>
 #include <utility>
 #include <pybind11/pybind11.h>

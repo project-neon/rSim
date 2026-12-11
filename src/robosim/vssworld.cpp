@@ -1,3 +1,4 @@
+#include <cstdint>
 /*
 grSim - RoboCup Small Size Soccer Robots Simulator
 Copyright (C) 2011, Parsian Robotic Center (eew.aut.ac.ir/~parsian/grsim)

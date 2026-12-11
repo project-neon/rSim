@@ -1,3 +1,4 @@
+#include <cstdint>
 #ifndef VSSCONFIG_H
 #define VSSCONFIG_H
 

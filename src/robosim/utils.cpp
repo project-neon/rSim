@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "utils.h"
 
 dReal smallestAngleDiff(dReal angle, dReal last_angle)
