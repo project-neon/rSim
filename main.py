@@ -1,4 +1,4 @@
-import _robosim as robosim
+import robosim as robosim
 
 field_type = 0  # 0 for Division B, 1 for Division A
 n_robots_blue = 2  # number of blue robots
